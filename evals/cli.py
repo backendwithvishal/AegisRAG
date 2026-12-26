@@ -10,7 +10,6 @@ Outputs formatted Markdown & JSON reports to evals/reports/
 import os
 import sys
 import json
-import time
 import asyncio
 import argparse
 from datetime import datetime

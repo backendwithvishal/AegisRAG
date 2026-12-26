@@ -9,9 +9,7 @@ Evaluates Context Precision, Recall, Faithfulness proxy, and Latency.
 
 import os
 import time
-import json
 import statistics
-from datetime import datetime
 from typing import List, Dict, Any
 
 from evals.pipeline import load_golden_dataset

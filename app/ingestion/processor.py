@@ -19,7 +19,7 @@ from app.ingestion.loaders.text import parse_text
 from app.ingestion.loaders.office import parse_office
 from app.ingestion.chunking.splitter import chunk_text
 
-logfire.configure(service_name="enterprise-ingestion-service")
+logfire.configure(service_name="enterprise-ingestion-service", send_to_logfire="if-token-present")
 
 PROCESSED_DATA_DIR = "processed_data"
 MANIFEST_FILE = os.path.join(PROCESSED_DATA_DIR, "ingestion_manifest.json")

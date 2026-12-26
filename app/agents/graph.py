@@ -1,4 +1,3 @@
-import os
 import sqlite3
 import logfire
 from langgraph.graph import StateGraph, END

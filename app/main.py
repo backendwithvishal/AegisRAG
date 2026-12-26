@@ -8,15 +8,15 @@ from dotenv import load_dotenv
 load_dotenv()
 
 import logfire
-logfire.configure(token=os.getenv("LOGFIRE_TOKEN"))
+logfire.configure(token=os.getenv("LOGFIRE_TOKEN"), send_to_logfire="if-token-present")
 
 # Now safe to import internal and third-party modules
 import time
 import json
 import sqlite3
-from typing import Optional, List, Dict, Any, Literal
+from typing import Optional, List, Literal
 from contextlib import asynccontextmanager
-from fastapi import FastAPI, Response, Request, HTTPException, Security, Depends, status
+from fastapi import FastAPI, Response, HTTPException, Security, Depends, status
 from fastapi.responses import StreamingResponse
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.security.api_key import APIKeyHeader

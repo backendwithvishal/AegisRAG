@@ -9,6 +9,7 @@ python-dotenv               # For loading configuration from .env files
 requests                    # HTTP library for internal/external API calls
 streamlit                   # Frontend dashboard for the chat interface
 numpy                       # Numerical processing
+pandas                      # Data manipulation and evaluation report generation
 pytz                        # Timezone handling for logs
 nest-asyncio                # Support for nested async loops in notebooks/streamlit
 
@@ -23,6 +24,7 @@ flashrank                   # Ultra-fast local cross-encoder for semantic rerank
 # --- LANGCHAIN & AGENTIC ORCHESTRATION ---
 langchain                   # Core LLM orchestration
 langgraph                   # State-machine logic for cyclic agent flows
+langgraph-checkpoint-sqlite # Persistent SQLite checkpointer for multi-turn agent threads
 langchain-groq              # Integration for lightning-fast Llama 3.3 models
 langchain-google-vertexai   # Required shim for NeMo Guardrails internal import (no GCP credentials needed)
 langchain-community         # Community-contributed tools and loaders
@@ -53,8 +55,7 @@ portkey-ai                  # Portkey Gateway for unified LLM routing, fallbacks
 ragas==0.2.15               # RAG eval metrics — pinned: 0.2.15 is the last compatible release
                             #   with langchain-community; 0.4.x requires scikit-network + instructor
 instructor                  # Structured LLM output library required by ragas 0.2.x llms/base
+langchain-huggingface       # HuggingFaceEmbeddings wrapper for Ragas evaluation judge
 
 # --- EMBEDDINGS (SENTENCE TRANSFORMERS) ---
 sentence-transformers       # Used by FlashRank reranker internally and ragas HuggingfaceEmbeddings
-langchain_google_genai
-langchain-google-vertexai

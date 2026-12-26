@@ -53,9 +53,12 @@ def parse_office(file_path: str) -> str:
                 full_text = _parse_pptx_native(file_path)
             else:
                 # Fallback to unstructured if unexpected extension
-                from unstructured.partition.auto import partition
-                elements = partition(filename=file_path)
-                full_text = "\n".join([str(el) for el in elements if str(el).strip()])
+                try:
+                    from unstructured.partition.auto import partition
+                    elements = partition(filename=file_path)
+                    full_text = "\n".join([str(el) for el in elements if str(el).strip()])
+                except ImportError:
+                    raise ValueError(f"Unsupported office extension '{ext}'. Install 'unstructured' for extended format support.")
 
             duration = time.time() - start_time
             if not full_text.strip():
